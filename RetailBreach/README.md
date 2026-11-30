@@ -20,7 +20,7 @@ Among the observed conversations, an interesting communication was identified be
 
 To determine which address belonged to the attacker, we further examined the HTTP traffic exchanged between these hosts.
 
-<img width="1915" height="177" alt="image" src="https://github.com/user-attachments/assets/7ecfaab7-d885-46ab-8d76-ba788bfe5e26" />
+<img width="863" height="149" alt="image" src="https://github.com/user-attachments/assets/8da74388-1cf4-4c4d-bfa5-755cd907746b" />
 
 The analysis revealed that 73.124.17.52 was responding to HTTP requests, indicating that it was acting as the server. Consequently, 111.224.180.128 was identified as the source of the suspicious requests and the likely attacker.
 
