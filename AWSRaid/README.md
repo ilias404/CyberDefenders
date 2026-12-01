@@ -6,9 +6,7 @@
 
 ---
 
-## Q1: Identify the Compromised User Account
-
-**Question:** Knowing which user account was compromised is essential for understanding the attacker's initial entry point into the environment. What is the username of the compromised user?
+## Q1: Knowing which user account was compromised is essential for understanding the attacker's initial entry point into the environment. What is the username of the compromised user?
 
 Before investigating the incident, let's first discover what data is available in our Splunk environment.
 
