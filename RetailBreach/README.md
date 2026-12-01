@@ -50,8 +50,21 @@ Ans: `2024-03-29 12:09`
 
 # Q5: The theft of a session token through XSS is a serious security breach that allows unauthorized access. Can you provide the session token that the attacker acquired and used for this unauthorized access?
 
+<img width="1282" height="766" alt="image" src="https://github.com/user-attachments/assets/6abc3a47-f8d9-4a9b-8d45-8cb59c8c3259" />
 
+Ans: `lqkctf24s9h9lg67teu8uevn3q`
 
+# Q6: Identifying which scripts have been exploited is crucial for mitigating vulnerabilities in a web application. What is the name of the script that was exploited by the attacker?
+
+<img width="1266" height="188" alt="image" src="https://github.com/user-attachments/assets/a62355f2-7511-4ab6-b459-9e100b652b15" />
+
+Ans: `log_viewer.php`
+
+# Q7: Exploiting vulnerabilities to access sensitive system files is a common tactic used by attackers. Can you identify the specific payload the attacker used to access a sensitive system file?
+
+previous ss
+
+Ans: `../../../../../etc/passwd`
 
 
 
