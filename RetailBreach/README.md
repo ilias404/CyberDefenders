@@ -67,7 +67,7 @@ To establish when the administrator first encountered the injected script, we ex
 
 The relevant request revealed the timestamp of the administrator's first visit to the page containing the malicious script.
 
-**Answer:** `2024-03-29 12:09 UTC`
+**Answer:** `2024-03-29 12:09`
 
 ---
 
