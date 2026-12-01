@@ -73,3 +73,7 @@ Let's dig further into the authentication logs to identify the account involved.
 After examining the logs, we identify the compromised account.
 
 **Answer:** `helpdesk.luke`
+
+## Q2: We must investigate the events following the initial compromise to understand the attacker's motives. What is the timestamp for the first access to an S3 object by the attacker?
+
+
