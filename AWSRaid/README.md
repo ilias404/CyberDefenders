@@ -6,13 +6,11 @@
 
 ---
 
-## Q1 — Identify the Compromised User Account
+## Q1: Identify the Compromised User Account
 
 **Question:** Knowing which user account was compromised is essential for understanding the attacker's initial entry point into the environment. What is the username of the compromised user?
 
-### 1. Splunk Data Reconnaissance
-
-Before investigating the incident, the first step is to understand what telemetry is available in the Splunk environment.
+Before investigating the incident, let's first discover what data is available in our Splunk environment.
 
 **Discovering available indexes**
 
@@ -23,9 +21,9 @@ Before investigating the incident, the first step is to understand what telemetr
 
 <img width="646" alt="Available indexes" src="https://github.com/user-attachments/assets/76df45cb-db10-407d-8bee-aa8310cea674" />
 
-The search reveals **five indexes containing events**.
+We discover **five indexes containing events**.
 
-**Discovering available sourcetypes**
+Next, let's identify the available sourcetypes.
 
 ```spl
 | metadata type=sourcetypes index=*
@@ -34,15 +32,9 @@ The search reveals **five indexes containing events**.
 
 <img width="593" alt="Available sourcetypes" src="https://github.com/user-attachments/assets/f70308c0-b102-4ebf-a01d-bf8861e1eddf" />
 
-The environment contains only one available sourcetype:
+We find that the only available sourcetype is `aws:cloudtrail`.
 
-- `aws:cloudtrail`
-
-This indicates that the investigation will primarily rely on AWS CloudTrail logs, which record account activity and API events.
-
-### 2. Exploring AWS Event Sources
-
-Since the incident involves unauthorized access to AWS resources, the next step is to identify which AWS services generated events in the available logs.
+Since the incident involves unauthorized access to AWS resources, let's explore the available AWS event sources to identify potentially relevant activity.
 
 ```spl
 index=* sourcetype="aws:cloudtrail"
@@ -52,11 +44,9 @@ index=* sourcetype="aws:cloudtrail"
 
 <img width="556" alt="AWS event sources" src="https://github.com/user-attachments/assets/6562d1b3-c96c-44be-bb21-922a12c93a93" />
 
-Among the discovered event sources, `signin.amazonaws.com` is particularly relevant because it handles AWS authentication-related events.
+We identify `signin.amazonaws.com`, which is particularly interesting because it handles AWS authentication-related events.
 
-### 3. Investigating Authentication Activity
-
-Filtering the events by the identified event source reveals **35 authentication-related events**.
+Let's filter our search using this event source.
 
 ```spl
 index=* sourcetype="aws:cloudtrail" eventSource="signin.amazonaws.com"
@@ -64,58 +54,24 @@ index=* sourcetype="aws:cloudtrail" eventSource="signin.amazonaws.com"
 
 <img width="582" alt="Signin events" src="https://github.com/user-attachments/assets/ef6d100f-74a8-4390-a5d6-d8acfaf1860f" />
 
-To identify suspicious activity, the Interesting Fields panel in Splunk is examined.
+The search returns **35 events**. To identify potentially suspicious activity, let's examine the Interesting Fields panel in Splunk.
 
-An interesting field immediately stands out:
+<img width="889" alt="Interesting fields" src="https://github.com/user-attachments/assets/d652d15e-fb42-46ca-beb4-66cff6ef4d28" />
 
-- `errorMessage`
+An interesting field stands out: `errorMessage`, which contains **19 events** with the value `Failed Authentication`.
 
-It contains **19 events** with the value `Failed Authentication`.
-
-### 4. Investigating Failed Authentication Attempts
-
-The failed authentication events are investigated to identify potential suspicious source IP addresses.
+Let's investigate these failed authentication attempts.
 
 <img width="722" alt="Failed authentication events" src="https://github.com/user-attachments/assets/8a0e6b77-a133-48c3-a68f-aea6e91aead9" />
 
 <img width="886" alt="Authentication failure details" src="https://github.com/user-attachments/assets/9cfda8a4-acfa-4626-9d11-3da99d4e92c3" />
 
-The investigation reveals a suspicious IP address:
+We discover a suspicious IP address: `185.192.70.84`, which is associated with **9 failed authentication attempts**. This could indicate an attempt to gain unauthorized access.
 
-`185.192.70.84`
-
-This address is associated with **9 failed authentication attempts**, making it a potential indicator of unauthorized access activity.
-
-### 5. Identifying the Compromised Account
-
-Further examination of the CloudTrail authentication events reveals the username associated with the suspicious activity.
+Let's dig further into the authentication logs to identify the account involved.
 
 <img width="1072" alt="Compromised user identification" src="https://github.com/user-attachments/assets/a425a8f0-395f-4fc4-827d-ad607dffd5ea" />
 
-<details>
-<summary>Investigation result</summary>
-
-**Compromised username:** `helpdesk.luke`
-
-**Suspicious source IP:** `185.192.70.84`
-
-</details>
+After examining the logs, we identify the compromised account.
 
 **Answer:** `helpdesk.luke`
-
----
-
-### Investigation Summary
-
-| Indicator | Finding |
-|---|---|
-| Log source | AWS CloudTrail |
-| Sourcetype | `aws:cloudtrail` |
-| Relevant event source | `signin.amazonaws.com` |
-| Authentication-related events | 35 |
-| Failed authentication events | 19 |
-| Suspicious source IP | `185.192.70.84` |
-| Failed attempts from suspicious IP | 9 |
-| Compromised username | `helpdesk.luke` |
-
-**Key takeaway:** Initial reconnaissance of the SIEM environment is essential when investigating unfamiliar infrastructure. Discovering available indexes, sourcetypes and event fields makes it possible to build an investigation based on actual telemetry rather than assumptions.
