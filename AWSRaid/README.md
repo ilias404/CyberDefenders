@@ -132,5 +132,36 @@ By examining the resulting events and their `requestParameters`, we can identify
 
 **Answer:** `backup-and-restore98825501`
 
+## Q5: Creating a new user account is a common tactic attackers use to establish persistence in a compromised environment. What is the username of the account created by the attacker?
 
+Creating a new IAM user is a common persistence technique that allows an attacker to maintain access to a compromised AWS environment.
 
+Let's search CloudTrail events for IAM user creation and login profile creation.
+
+```spl
+index=* eventName="CreateUser" OR eventName="CreateLoginProfile"
+```
+
+<img width="824" height="843" alt="image" src="https://github.com/user-attachments/assets/c6234ac8-c3a1-4ce4-8ff4-f3242cc6e3dd" />
+
+By examining the resulting events, we can identify the newly created account through the `requestParameters.userName` field.
+
+The investigation reveals a newly created IAM account.
+
+**Answer:** `marketing.mark`
+
+## Q6: Following account creation, the attacker added the account to a specific group. What is the name of the group to which the account was added?
+
+After creating the new IAM account `marketing.mark`, let's investigate whether the attacker assigned it to an IAM group.
+
+AWS CloudTrail records this operation through the `AddUserToGroup` event.
+
+```spl
+index=* eventName="AddUserToGroup"
+```
+
+<img width="805" height="801" alt="image" src="https://github.com/user-attachments/assets/23fea23f-f00a-4cb8-a993-a69cdf4d5ecd" />
+
+By examining the resulting events and their `requestParameters`, we can identify the group to which the newly created account was added.
+
+**Answer:** `Admins`
