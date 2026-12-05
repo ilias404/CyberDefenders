@@ -92,7 +92,19 @@ To narrow down the investigation, we filter the events using the compromised acc
 
 **Answer:** `2023-11-02 09:55`
 
+---
+
 ## Q3: Among the S3 buckets accessed by the attacker, one contains a DWG file. What is the name of this bucket?
+
+Since we're looking for a DWG file, we can narrow down the previous S3 `GetObject` search by filtering for object keys ending in `.dwg`.
+
+<img width="1274" height="344" alt="image" src="https://github.com/user-attachments/assets/0138a995-2b10-44cc-8e7a-51ab7824ea8f" />
+
+The search returns the S3 object matching the `.dwg` extension, allowing us to identify the bucket containing the file.
+
+**Answer:** `product-designs-repository31183937`
+
+## Q4: We've identified changes to a bucket's configuration that allowed public access, a significant security concern. What is the name of this particular S3 bucket?
 
 
 
