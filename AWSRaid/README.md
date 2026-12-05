@@ -165,3 +165,17 @@ index=* eventName="AddUserToGroup"
 By examining the resulting events and their `requestParameters`, we can identify the group to which the newly created account was added.
 
 **Answer:** `Admins`
+
+---
+
+## Conclusion
+
+The investigation uncovered several suspicious activities within the AWS environment, revealing a sequence of actions consistent with an account compromise followed by persistence and potentially unauthorized data access.
+
+The investigation identified `helpdesk.luke` as the compromised account, with suspicious authentication activity originating from `185.192.70.84`. Subsequent CloudTrail events revealed S3 object access, including a DWG file stored in `product-designs-repository31183937`.
+
+The investigation also uncovered modifications to the `backup-and-restore98825501` bucket's configuration that allowed public access, introducing a significant data exposure risk.
+
+Finally, evidence of persistence was identified through the creation of a new IAM account, `marketing.mark`, which was subsequently added to the `Admins` group.
+
+This lab provided practical experience in investigating AWS CloudTrail logs using Splunk, discovering unfamiliar SIEM data sources, identifying suspicious API activity, and tracing potential attacker actions across AWS services.
