@@ -74,6 +74,26 @@ After examining the logs, we identify the compromised account.
 
 **Answer:** `helpdesk.luke`
 
+---
+
 ## Q2: We must investigate the events following the initial compromise to understand the attacker's motives. What is the timestamp for the first access to an S3 object by the attacker?
+
+Let's start by discovering which S3-related event sources exist:
+
+<img width="389" height="453" alt="S3 event sources" src="https://github.com/user-attachments/assets/ca25e71d-c2a0-4c24-80d0-d6de3e85a9c6" />
+
+Then, let's investigate the S3 object-related API calls to identify potentially relevant activity, particularly `GetObject` events, which indicate attempts to retrieve objects from S3 buckets.
+
+<img width="555" height="452" alt="S3 API calls" src="https://github.com/user-attachments/assets/df0618b2-6b72-4b8f-96c6-f55bc0d6bb3f" />
+
+To narrow down the investigation, we filter the events using the compromised account `helpdesk.luke` and focus on `GetObject` requests. Sorting the results chronologically allows us to identify the first recorded S3 object access.
+
+<img width="1055" height="526" alt="image" src="https://github.com/user-attachments/assets/86a03b36-53c6-4fef-8d6d-426a254cb1ed" />
+
+**Answer:** `2023-11-02 09:55`
+
+## Q3: Among the S3 buckets accessed by the attacker, one contains a DWG file. What is the name of this bucket?
+
+
 
 
