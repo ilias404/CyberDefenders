@@ -104,8 +104,33 @@ The search returns the S3 object matching the `.dwg` extension, allowing us to i
 
 **Answer:** `product-designs-repository31183937`
 
+---
+
 ## Q4: We've identified changes to a bucket's configuration that allowed public access, a significant security concern. What is the name of this particular S3 bucket?
 
+To identify the bucket whose configuration was modified to allow public access, let's investigate S3 bucket configuration-related API calls.
+
+We'll focus on the following events:
+
+- `PutBucketAcl`
+- `PutBucketPolicy`
+- `PutBucketPublicAccessBlock`
+
+These API calls can reveal modifications to bucket permissions and public access settings.
+
+```spl
+index=* sourcetype="aws:cloudtrail" eventSource="s3.amazonaws.com"
+| search eventName IN ("PutBucketAcl", "PutBucketPolicy", "PutBucketPublicAccessBlock")
+| table _time userIdentity.userName sourceIPAddress eventName requestParameters
+| sort 0 _time
+```
+
+<img width="568" height="605" alt="image" src="https://github.com/user-attachments/assets/79b081b0-4d0a-48d5-a434-57930f49bcc0" />
+
+
+By examining the resulting events and their `requestParameters`, we can identify which S3 bucket had its configuration modified.
+
+**Answer:** `backup-and-restore98825501`
 
 
 
