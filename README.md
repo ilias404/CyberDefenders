@@ -9,6 +9,7 @@ Each lab includes investigation steps, technical findings, relevant tools, and s
 | Lab | Category | Skills & Techniques |
 |---|---|---|
 | [RetailBreach](RetailBreach/README.md) | `Network Forensics`, `Web Application Attacks` | `Wireshark`, `HTTP Analysis`, `XSS`, `Session Hijacking`, `Directory Traversal`, `Network Traffic Analysis` |
+| [AWSRaid](./AWSRaid/README.md) | Cloud Security, AWS Incident Response | Splunk, AWS CloudTrail, IAM Analysis, S3 Investigation, Persistence Detection, Log Analysis |
 
 ---
 
